@@ -7,8 +7,8 @@ export class Server {
     private app: Application;
     private readonly port: String;
     private paths = {
-        products: 'api/products',
-        users: 'api/users'
+        products: '/api/products',
+        users: '/api/users'
     }
 
     constructor() {

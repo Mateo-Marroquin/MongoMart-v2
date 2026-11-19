@@ -1,13 +1,81 @@
 import { Request, Response } from 'express';
 import { ProductModel } from "../models/product.model";
+import { ProductRepository } from "../repositories/product.repository";
+import {Product} from "../interfaces/product.interface";
+
+const productRepository = new ProductRepository();
 
 export const getProducts = async (req: Request, res: Response) => {
   try {
-      const products = await ProductModel.find();
+      const products = await productRepository.findAll();
       res.json(products);
   } catch (error){
       res.status(500).json({
           message: 'Error obtaining products: ', error
       });
   }
+};
+
+export const getProductById = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const product = await productRepository.findById(id);
+
+        if (!product) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json(product);
+    } catch (error) {
+        res.status(500).json({ message: 'Error obtaining product', error });
+    }
+};
+
+
+export const createProduct = async (req: Request, res: Response) => {
+    try {
+        const productData: Product = req.body;
+
+        const newProduct = await productRepository.create(productData);
+        res.status(201).json(newProduct);
+    } catch (error){
+        res.status(400).json({
+            message: 'Error creating product', error
+        })
+    }
+};
+
+export const updateProduct = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const productData: Partial<Product> = req.body;
+
+        const updatedProduct = await productRepository.update(id, productData);
+
+        if (!updatedProduct) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json(updatedProduct);
+    } catch (error) {
+        res.status(400).json({ message: 'Error updating product', error });
+    }
+};
+
+export const deleteProduct = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const deletedProduct = await productRepository.delete(id);
+
+        if (!deletedProduct) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json({
+            message: 'Product deleted successfully',
+            product: deletedProduct
+        });
+    } catch (error) {
+        res.status(500).json({ message: 'Error deleting product', error });
+    }
 };
