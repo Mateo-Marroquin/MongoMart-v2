@@ -1,5 +1,4 @@
 import { Request, Response } from 'express';
-import { ProductModel } from "../models/product.model";
 import { ProductRepository } from "../repositories/product.repository";
 import {Product} from "../interfaces/product.interface";
 
