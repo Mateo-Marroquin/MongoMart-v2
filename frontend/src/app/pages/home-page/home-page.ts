@@ -4,10 +4,11 @@ import { CommonModule } from '@angular/common';
 import { Product } from '../../interfaces/product';
 import {HeroCarousel} from '../../components/hero-carousel/hero-carousel';
 import {ProductCard} from '../../components/product-card/product-card';
+import {CategorySection} from '../../components/category-section/category-section';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, HeroCarousel, ProductCard],
+  imports: [CommonModule, HeroCarousel, CategorySection],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -22,7 +23,7 @@ export class HomePage implements OnInit {
   }
 
   loadProducts(area?: string): void {
-    this.productService.getProducts('Electronics').subscribe({
+    this.productService.getProductsByArea('Electronics').subscribe({
       next: (data) => {
         this.techProducts.set(data);
         console.log('Component successfully received data:', this.techProducts());
@@ -32,7 +33,7 @@ export class HomePage implements OnInit {
       },
     });
 
-    this.productService.getProducts("Grocery").subscribe({
+    this.productService.getProductsByArea("Grocery").subscribe({
       next: (data) => {
         this.groceryProducts.set(data);
         console.log('Component successfully received data:', this.groceryProducts());

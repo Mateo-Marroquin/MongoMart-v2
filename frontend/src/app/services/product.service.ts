@@ -10,18 +10,13 @@ export class ProductService {
   private apiUrl = 'http://localhost:3000/api/products';
   private http = inject(HttpClient);
 
-  getProducts(area?: string): Observable<Product[]> {
-    let params = new HttpParams();
-
-    if (area){
-      params = params.append('area', area);
-    }
-
-    return this.http.get<Product[]>(this.apiUrl, {params});
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl);
   }
 
   getProductsByArea(area: string): Observable<Product[]>{
-    return this.http.get<Product[]>(this.apiUrl);
+
+    return this.http.get<Product[]>(this.apiUrl + '/area/' + area);
   }
 
   createProduct(product: Product): Observable<Product> {

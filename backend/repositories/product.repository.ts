@@ -12,6 +12,12 @@ export class ProductRepository {
         return await ProductModel.findById(id);
     }
 
+    async findByArea(area: string): Promise<Product[]> {
+        const cleanArea = area.toLowerCase().trim();
+
+        return await ProductModel.find({ area: cleanArea });
+    }
+
     async create(productData: Product): Promise<Product> {
         const product = new ProductModel(productData);
         return await product.save();

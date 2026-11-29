@@ -1,21 +1,21 @@
-<div class="navbar bg-base-100 shadow-sm z-100">
-  <div class="flex-1">
-    <a class="btn btn-ghost text-xl">MongoMart</a>
+<header class="navbar bg-base-100 shadow-sm px-4">
+  <div class="navbar-start">
+    <a class="btn btn-ghost text-xl font-bold">MongoMart</a>
   </div>
-  <div class="flex-none">
-    <ul class="menu menu-horizontal px-1">
-      <li><a>Link</a></li>
-      <li>
-        <details>
-          <summary>Parent</summary>
-          <ul class="bg-base-100 rounded-t-none p-2">
-            <li><a>Link 1</a></li>
-            <li><a>Link 2</a></li>
-          </ul>
-        </details>
-      </li>
-    </ul>
+
+  <div class="navbar-center">
+    <input
+      type="text"
+      placeholder="Busca"
+      class="input input-bordered w-48 md:w-80"
+    />
   </div>
-</div>
+
+  <div class="navbar-end gap-2">
+    <button class="btn btn-ghost">Iniciar sesión</button>
+    <button class="btn btn-primary">Regístrate</button>
+  </div>
+</header>
+
 
 <router-outlet></router-outlet>

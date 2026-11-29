@@ -30,6 +30,16 @@ export const getProductById = async (req: Request, res: Response) => {
     }
 };
 
+export const getProductsByArea = async (req: Request, res: Response) => {
+    try {
+        const { area } = req.params;
+        const products = await productRepository.findByArea(area);
+
+        res.json(products);
+    } catch (error) {
+        res.status(500).json({ error: 'Error finding products by area' });
+    }
+};
 
 export const createProduct = async (req: Request, res: Response) => {
     try {

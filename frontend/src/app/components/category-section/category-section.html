@@ -1,0 +1,33 @@
+<div class="mx-20 my-15">
+  <div id="heading" class="mb-4">
+    <div class="text-white text-3xl font-bold">
+      {{ title() }}
+    </div>
+    <div class="text-white text-lg">
+      {{ subtitle() }}
+    </div>
+  </div>
+
+  <div id="cards1" class="flex flex-wrap gap-2" [class.flex-row-reverse]="bannerPosition() === 'left'">
+
+    @for (item of products(); track $index){
+      <div [class.flex-row-reverse]="bannerPosition() === 'left'" class="flex-1 min-w-35 max-w-60">
+        <app-product-card [name]="item.name" [price]="item.price" [imgUrl]="item.imgUrl ?? 'https://picsum.photos/400/300'"></app-product-card>
+      </div>
+    }
+
+    <div
+      class="hero bg-top flex-1 min-w-72"
+      style="background-image: url(https://images.pexels.com/photos/32912404/pexels-photo-32912404.jpeg);"
+    >
+      <div class="hero-overlay"></div>
+      <div class="hero-content text-neutral-content text-center">
+        <div class="max-w-md">
+          <h1 class="mb-5 text-5xl font-bold">{{ bannerTitle() }}</h1>
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

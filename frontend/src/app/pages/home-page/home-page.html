@@ -1,89 +1,22 @@
 <app-hero-carousel></app-hero-carousel>
-<div class="mx-20 my-4">
-  <div id="heading" class="mb-4">
-    <div class="text-white text-3xl font-bold">
-      Tecnología
-    </div>
-    <div class="text-white text-lg">
-      Descubre lo nuevo en tecnología.
-    </div>
-  </div>
 
-  <div id="cards1" class="flex gap-2">
+<app-category-section
+  title="Tecnología"
+  subtitle="Descubre lo nuevo en tecnología."
+  [products]="techProducts()"
+  bannerTitle="Lo último en tecnología"
+  bannerPosition="right">
 
-    @for (item of techProducts(); track $index){
-      <app-product-card [name]="item.name" [price]="item.price" [imgUrl]="item.imgUrl ?? 'https://picsum.photos/400/300'"></app-product-card>
-    }
+</app-category-section>
 
-    <div
-      class="hero max-w-200 bg-top"
-      style="background-image: url(https://images.pexels.com/photos/32912404/pexels-photo-32912404.jpeg);"
-    >
-      <div class="hero-overlay"></div>
-      <div class="hero-content text-neutral-content text-center">
-        <div class="max-w-md">
-          <h1 class="mb-5 text-5xl font-bold">Lo último en tecnología</h1>
-          <button class="btn btn-primary">Get Started</button>
-        </div>
-      </div>
-    </div>
+<app-category-section
+  title="Frutas y Verduras"
+  subtitle="Disfruta la frescura de la temporada."
+  [products]="groceryProducts()"
+  bannerTitle="Lo último en tecnología"
+  bannerPosition="left">
 
-  </div>
-</div>
-
-<div class="mx-20 my-4">
-  <div id="grocery-header" class="mb-4">
-    <div class="text-white text-3xl font-bold">
-      Frutas y Verduras
-    </div>
-  </div>
-
-
-  <div class="flex justify-between">
-    
-    @for (item of groceryProducts(); track $index){
-      <app-product-card [name]="item.name" [price]="item.price" [imgUrl]="item.imgUrl ?? 'https://picsum.photos/400/300'"></app-product-card>
-    }
-
-<!--    @for (index of [0, 1, 2, 3]; track index){-->
-<!--      @if (groceryProducts()[index]){-->
-<!--        <div class="card bg-base-100 w-96 shadow-sm">-->
-<!--          <figure>-->
-<!--            <img-->
-<!--              src="{{ groceryProducts()[index].imgUrl }}"-->
-<!--              alt="Shoes" />-->
-<!--          </figure>-->
-<!--          <div class="card-body">-->
-<!--            <h2 class="card-title text-2xl">${{ groceryProducts()[index].price }}</h2>-->
-<!--            <p>{{ groceryProducts()[index].name }}</p>-->
-<!--            <div class="card-actions justify-end">-->
-<!--              <button class="btn btn-primary">Buy Now</button>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      } @else {-->
-<!--        <div class="card bg-base-100 w-96 shadow-sm">-->
-<!--          <figure>-->
-<!--            <img-->
-<!--              src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"-->
-<!--              alt="Shoes" />-->
-<!--          </figure>-->
-<!--          <div class="card-body">-->
-<!--            <h2 class="card-title">Card Title</h2>-->
-<!--            <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>-->
-<!--            <div class="card-actions justify-end">-->
-<!--              <button class="btn btn-primary">Buy Now</button>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      }-->
-<!--    }-->
-
-  </div>
-
-
-</div>
-
+</app-category-section>
 
 
 <footer class="footer footer-horizontal footer-center bg-primary text-primary-content p-10">
