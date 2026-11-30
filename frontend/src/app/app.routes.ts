@@ -6,6 +6,7 @@ import {SignUpPage} from './pages/sign-up-page/sign-up-page';
 import {SearchResultsPage} from './pages/search-results-page/search-results-page';
 import {CartPage} from './pages/cart-page/cart-page';
 import {OrdersPage} from './pages/orders-page/orders-page';
+import {ProductDetailsPage} from './pages/product-details-page/product-details-page';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'products', component: ProductCatalogPage },
   { path: 'sign-up', component: SignUpPage },
   { path: "search-results" , component: SearchResultsPage},
+  { path: "product-details/:id", component: ProductDetailsPage },
   { path: "cart", component: CartPage },
   { path: "orders", component: OrdersPage },
   { path: '**', redirectTo: '' },
