@@ -13,7 +13,7 @@ export class ProductRepository {
     }
 
     async findByName(name: string): Promise<Product[] | null>{
-        const cleanName = name.trim();
+        const cleanName = (name || '').trim();
         return await ProductModel.find({
             name: { $regex: cleanName, $options: 'i' }
         });

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import {RouterLink} from "@angular/router";
+import {Component, inject, signal} from '@angular/core';
+import {RouterLink, Router} from "@angular/router";
 
 @Component({
   selector: 'app-navbar',
@@ -9,4 +9,18 @@ import {RouterLink} from "@angular/router";
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {}
+export class Navbar {
+  private router = inject(Router);
+  searchTerm = signal('');
+
+  onSearch(event: Event){
+    event.preventDefault();
+    const query = this.searchTerm().trim();
+
+    if (!query) return;
+
+    this.router.navigate(['/search-results'], {
+      queryParams: { name: query }
+    });
+  }
+}

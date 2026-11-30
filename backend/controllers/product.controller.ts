@@ -6,6 +6,13 @@ const productRepository = new ProductRepository();
 
 export const getProducts = async (req: Request, res: Response) => {
   try {
+      const name = req.query.name;
+
+      if (name){
+          await getProductsByName(req, res);
+          return;
+      }
+
       const products = await productRepository.findAll();
       res.json(products);
   } catch (error){
@@ -17,7 +24,7 @@ export const getProducts = async (req: Request, res: Response) => {
 
 export const getProductsByName = async (req: Request, res: Response) => {
     try{
-        const name = req.params.name;
+        const name = req.query.name;
         const products = await productRepository.findByName(name);
 
         return res.status(200).json(products);

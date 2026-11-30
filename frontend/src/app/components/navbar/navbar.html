@@ -4,11 +4,15 @@
   </div>
 
   <div class="navbar-center">
-    <input routerLink="search-results"
-      type="text"
-      placeholder="Busca"
-      class="input input-bordered w-48 md:w-80"
-    />
+    <form (submit)="onSearch($event)" class="search-bar">
+      <input type="text"
+             placeholder="Busca"
+             class="input input-bordered w-48 md:w-80"
+             [value]="searchTerm()"
+             (input)="searchTerm.set($any($event.target).value)"
+      />
+      <button type="submit" hidden></button>
+    </form>
   </div>
 
   <div class="navbar-end gap-2">

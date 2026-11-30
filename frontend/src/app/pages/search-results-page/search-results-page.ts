@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, effect, inject, input, OnInit, signal} from '@angular/core';
 import {SearchResultsCard} from '../../components/search-results-card/search-results-card';
+import {Product} from '../../interfaces/product';
+import {ProductService} from '../../services/product.service';
 
 @Component({
   selector: 'app-search-results-page',
@@ -7,4 +9,31 @@ import {SearchResultsCard} from '../../components/search-results-card/search-res
   templateUrl: './search-results-page.html',
   styleUrl: './search-results-page.css',
 })
-export class SearchResultsPage {}
+export class SearchResultsPage {
+  products = signal<Product[]>([]);
+  name = input<string>('');
+
+  private productService = inject(ProductService);
+
+  constructor() {
+    // Se ejecuta al cargar la página Y cada vez que cambie ?name=... en la URL
+    effect(() => {
+      const currentName = this.name();
+      if (currentName) {
+        this.loadProducts(currentName);
+      }
+    });
+  }
+
+  private loadProducts(searchTerm: string) {
+    this.productService.getProductsByName(this.name()).subscribe({
+      next: (data) =>{
+        this.products.set(data);
+        console.log('Component successfully received data:', this.products());
+      },
+      error: (err) => {
+        console.error('Error fetching products from Node:', err);
+      },
+    });
+  }
+}
