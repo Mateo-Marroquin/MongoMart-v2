@@ -1,20 +1,26 @@
-<div class="flex items-stretch justify-between gap-4 p-4 border rounded-xl">
-  <div class="w-30 h-30 border rounded-lg shrink-0"></div>
+<div class="flex items-stretch justify-between gap-4 p-4 border rounded-xl mb-4">
+  <div class="w-30 h-30 border rounded-lg shrink-0 overflow-hidden">
+    <img
+      [src]="cartItem().product.imgUrl || 'assets/placeholder.png'"
+      [alt]="cartItem().product.name"
+      class="w-full h-full object-cover"
+    />
+  </div>
 
   <div class="flex-1 border">
-    <h3 class="font-semibold">Nombre</h3>
-    <p class="text-sm text-gray-500">Categoría</p>
+    <h3 class="font-semibold">{{ cartItem().product.name }}</h3>
+    <p class="text-sm text-gray-500">{{ cartItem().product.area }}</p>
     <p class="text-sm text-gray-500">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi blanditiis ex
       illum nam nobis nostrum odio repellendus soluta. Ad excepturi explicabo fuga fugit harum id impedit molestiae quod sed sequi!</p>
   </div>
 
   <div class="flex flex-col items-center justify-center self-center gap-2 border p-4 rounded-xl">
     <div class="flex items-center border rounded-lg text-base">
-      <button class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-l-lg transition">+</button>
-      <span class="px-4 py-1.5 font-medium">2</span>
-      <button class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-r-lg transition">-</button>
+      <button (click)="increment()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-l-lg transition">+</button>
+      <span class="px-4 py-1.5 font-medium">{{ cartItem().quantity }}</span>
+      <button (click)="decrement()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-r-lg transition">-</button>
     </div>
-    <span class="font-bold text-lg">$$$</span>
+    <span class="font-bold text-lg">{{ price() | number:'1.2-2' }}</span>
   </div>
 
 </div>

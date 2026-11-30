@@ -1,6 +1,8 @@
 import {Component, effect, inject, input, signal} from '@angular/core';
 import {Product} from '../../interfaces/product';
 import {ProductService} from '../../services/product.service';
+import {CartService} from '../../services/cart.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-details-page',
@@ -9,9 +11,11 @@ import {ProductService} from '../../services/product.service';
   styleUrl: './product-details-page.css',
 })
 export class ProductDetailsPage {
+  private router = inject(Router);
   id = input.required<string>();
   product = signal<Product | null>(null);
   private productService = inject(ProductService);
+  private cartService = inject(CartService);
 
   quantity = signal<number>(1);
 
@@ -49,10 +53,16 @@ export class ProductDetailsPage {
   }
 
   protected addToCart() {
+    const currentProduct = this.product();
 
+    if (!currentProduct) return;
+
+    this.cartService.addToCart(currentProduct, this.quantity());
   }
 
   protected buyNow() {
+    this.addToCart();
 
+    this.router.navigate(["/cart"]);
   }
 }
