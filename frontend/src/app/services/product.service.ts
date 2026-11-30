@@ -7,15 +7,20 @@ import { Product } from '../interfaces/product';
   providedIn: 'root',
 })
 export class ProductService {
-  private apiUrl = 'http://localhost:3000/api/products';
+  private readonly apiUrl = 'http://localhost:3000/api/products';
   private http = inject(HttpClient);
 
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);
   }
 
-  getProductsByArea(area: string): Observable<Product[]>{
+  getProductsByName(name: string): Observable<Product[]>{
+    return this.http.get<Product[]>(this.apiUrl, {
+      params: {name: name}
+    });
+  }
 
+  getProductsByArea(area: string): Observable<Product[]>{
     return this.http.get<Product[]>(this.apiUrl + '/area/' + area);
   }
 

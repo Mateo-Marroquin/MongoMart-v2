@@ -15,6 +15,18 @@ export const getProducts = async (req: Request, res: Response) => {
   }
 };
 
+export const getProductsByName = async (req: Request, res: Response) => {
+    try{
+        const name = req.params.name;
+        const products = await productRepository.findByName(name);
+
+        return res.status(200).json(products);
+
+    } catch (error){
+        return res.status(500).json({ message: 'Error finding products' });
+    }
+};
+
 export const getProductById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;

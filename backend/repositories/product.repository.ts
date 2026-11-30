@@ -12,6 +12,13 @@ export class ProductRepository {
         return await ProductModel.findById(id);
     }
 
+    async findByName(name: string): Promise<Product[] | null>{
+        const cleanName = name.trim();
+        return await ProductModel.find({
+            name: { $regex: cleanName, $options: 'i' }
+        });
+    }
+
     async findByArea(area: string): Promise<Product[]> {
         const cleanArea = area.toLowerCase().trim();
 
