@@ -15,11 +15,11 @@
             <span>|</span>
           </div>
           <div class="flex justify-between px-2.5 mt-2 text-xs">
-            <span>1</span>
-            <span>2</span>
-            <span>3</span>
-            <span>4</span>
-            <span>5</span>
+            <span>$100</span>
+            <span>$200</span>
+            <span>$300</span>
+            <span>$400</span>
+            <span>$500+</span>
           </div>
         </div>
       </div>
@@ -30,7 +30,7 @@
     <div class="mb-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between border-b border-slate-800 pb-4">
       <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
         Resultados para:
-        <span class="text-pink-500">Objeto</span>
+        <span class="text-pink-500">{{ name() }}</span>
       </h1>
       <span class="mt-1 sm:mt-0 text-sm text-slate-400">
         {{ products().length }} productos encontrados
@@ -38,7 +38,7 @@
     </div>
 
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 justify-items-center">
 
       @for (product of products(); track $index){
         <app-search-results-card [product]="product"></app-search-results-card>

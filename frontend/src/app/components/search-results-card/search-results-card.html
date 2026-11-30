@@ -1,17 +1,51 @@
-<div class="card bg-base-100 w-full max-w-sm shadow-sm">
-  <figure>
-    <img
-      src="{{ product().imgUrl }}"
-      alt="Imagen" />
-  </figure>
-  <div class="card-body">
-    <h2 class="card-title">
-      {{ product().name }}
-      <div class="badge badge-secondary">${{ product().price }}</div>
-    </h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid consectetur corporis fugit illum inventore neque porro, rerum! Blanditiis laboriosam, molestiae.</p>
-    <div class="card-actions justify-end">
-      <div class="badge badge-outline">{{ product().area }}</div>
+
+<a routerLink="" class="hover-3d w-full max-w-sm cursor-pointer">
+
+  <div class="card bg-base-100 w-full shadow-sm">
+    <figure>
+      <img
+        [src]="product().imgUrl"
+        alt="Imagen" />
+    </figure>
+    <div class="card-body">
+      <h2 class="card-title">
+        {{ product().name }}
+        <div class="badge badge-secondary">${{ product().price }}</div>
+      </h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid consectetur corporis fugit illum inventore neque porro, rerum! Blanditiis laboriosam, molestiae.</p>
+      <div class="card-actions justify-end">
+        <div class="badge badge-outline">{{ product().area }}</div>
+      </div>
     </div>
   </div>
-</div>
+
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+
+</a>
+
+
+
+<!--<div routerLink="" class="card bg-base-100 w-full max-w-sm shadow-sm cursor-pointer">-->
+<!--  <figure>-->
+<!--    <img-->
+<!--      src="{{ product().imgUrl }}"-->
+<!--      alt="Imagen" />-->
+<!--  </figure>-->
+<!--  <div class="card-body">-->
+<!--    <h2 class="card-title">-->
+<!--      {{ product().name }}-->
+<!--      <div class="badge badge-secondary">${{ product().price }}</div>-->
+<!--    </h2>-->
+<!--    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid consectetur corporis fugit illum inventore neque porro, rerum! Blanditiis laboriosam, molestiae.</p>-->
+<!--    <div class="card-actions justify-end">-->
+<!--      <div class="badge badge-outline">{{ product().area }}</div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
