@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, input} from '@angular/core';
+import {Product} from '../../interfaces/product';
 
 @Component({
   selector: 'app-search-results-card',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './search-results-card.html',
   styleUrl: './search-results-card.css',
 })
-export class SearchResultsCard {}
+export class SearchResultsCard {
+  product = input.required<Product>();
+}

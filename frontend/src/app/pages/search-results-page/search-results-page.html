@@ -33,20 +33,16 @@
         <span class="text-pink-500">Objeto</span>
       </h1>
       <span class="mt-1 sm:mt-0 text-sm text-slate-400">
-        6 productos encontrados
+        {{ products().length }} productos encontrados
       </span>
     </div>
 
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
 
-
-      <app-search-results-card></app-search-results-card>
-      <app-search-results-card></app-search-results-card>
-      <app-search-results-card></app-search-results-card>
-      <app-search-results-card></app-search-results-card>
-      <app-search-results-card></app-search-results-card>
-      <app-search-results-card></app-search-results-card>
+      @for (product of products(); track $index){
+        <app-search-results-card [product]="product"></app-search-results-card>
+      }
 
     </div>
   </div>
