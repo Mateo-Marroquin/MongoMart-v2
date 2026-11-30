@@ -6,4 +6,15 @@ import { Component } from '@angular/core';
   templateUrl: './hero-carousel.html',
   styleUrl: './hero-carousel.css',
 })
-export class HeroCarousel {}
+export class HeroCarousel {
+
+  goToSlide(carousel: HTMLElement, slideIndex: number) {
+    const slideWidth = carousel.clientWidth;
+    carousel.scrollTo({
+      left: slideWidth * slideIndex,
+      behavior: 'smooth'
+    });
+  }
+
+
+}

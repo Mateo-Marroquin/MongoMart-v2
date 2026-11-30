@@ -1,4 +1,7 @@
-<div class="carousel w-full max-h-[400px] ">
+<!-- Agrega #carousel aquí -->
+<div #carousel class="carousel w-full max-h-[400px]">
+
+  <!-- Slide 0 -->
   <div id="slide1" class="carousel-item relative w-full">
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30 px-4">
       <h2 class="text-3xl font-bold text-white md:text-5xl drop-shadow-lg">
@@ -11,11 +14,12 @@
     <img src="https://images.pexels.com/photos/5698847/pexels-photo-5698847.jpeg" alt=""
          class="w-full object-cover object-center">
     <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
-      <a href="#slide4" class="btn btn-circle">❮</a>
-      <a href="#slide2" class="btn btn-circle">❯</a>
+      <button type="button" (click)="goToSlide(carousel, 3)" class="btn btn-circle">❮</button>
+      <button type="button" (click)="goToSlide(carousel, 1)" class="btn btn-circle">❯</button>
     </div>
   </div>
 
+  <!-- Slide 1 -->
   <div id="slide2" class="carousel-item relative w-full">
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30 px-4">
       <h2 class="text-3xl font-bold text-white md:text-5xl drop-shadow-lg">
@@ -28,11 +32,12 @@
     <img src="https://images.pexels.com/photos/5650026/pexels-photo-5650026.jpeg" alt=""
          class="w-full object-cover object-center">
     <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
-      <a href="#slide1" class="btn btn-circle">❮</a>
-      <a href="#slide3" class="btn btn-circle">❯</a>
+      <button type="button" (click)="goToSlide(carousel, 0)" class="btn btn-circle">❮</button>
+      <button type="button" (click)="goToSlide(carousel, 2)" class="btn btn-circle">❯</button>
     </div>
   </div>
 
+  <!-- Slide 2 -->
   <div id="slide3" class="carousel-item relative w-full">
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30 px-4">
       <h2 class="text-3xl font-bold text-white md:text-5xl drop-shadow-lg">
@@ -45,11 +50,12 @@
     <img src="https://images.pexels.com/photos/6169052/pexels-photo-6169052.jpeg" alt=""
          class="w-full object-cover object-center">
     <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
-      <a href="#slide2" class="btn btn-circle">❮</a>
-      <a href="#slide4" class="btn btn-circle">❯</a>
+      <button type="button" (click)="goToSlide(carousel, 1)" class="btn btn-circle">❮</button>
+      <button type="button" (click)="goToSlide(carousel, 3)" class="btn btn-circle">❯</button>
     </div>
   </div>
 
+  <!-- Slide 3 -->
   <div id="slide4" class="carousel-item relative w-full">
     <div class="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30 px-4">
       <h2 class="text-3xl font-bold text-white md:text-5xl drop-shadow-lg">
@@ -62,8 +68,9 @@
     <img src="https://images.pexels.com/photos/3933649/pexels-photo-3933649.jpeg" alt=""
          class="w-full object-cover object-center">
     <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
-      <a href="#slide3" class="btn btn-circle">❮</a>
-      <a href="#slide1" class="btn btn-circle">❯</a>
+      <button type="button" (click)="goToSlide(carousel, 2)" class="btn btn-circle">❮</button>
+      <button type="button" (click)="goToSlide(carousel, 0)" class="btn btn-circle">❯</button>
     </div>
   </div>
+
 </div>
