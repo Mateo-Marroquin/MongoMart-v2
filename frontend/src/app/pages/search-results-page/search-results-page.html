@@ -1,0 +1,53 @@
+<div class="border w-screen h-screen flex flex-1">
+  <div class="border-r w-72 shrink-0 p-4">
+    <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+      <input id="collapse-1-toggle" type="checkbox" class="peer"/>
+      <label for="collapse-1-toggle" class="fixed inset-0 hidden peer-checked:block"></label>
+      <div class="collapse-title font-semibold">Precio</div>
+      <div class="collapse-content text-sm z-1">
+        <div class="w-full max-w-xs">
+          <input type="range" min="0" max="100" value="25" class="range" step="25"/>
+          <div class="flex justify-between px-2.5 mt-2 text-xs">
+            <span>|</span>
+            <span>|</span>
+            <span>|</span>
+            <span>|</span>
+            <span>|</span>
+          </div>
+          <div class="flex justify-between px-2.5 mt-2 text-xs">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-1 p-6">
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between border-b border-slate-800 pb-4">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
+        Resultados para:
+        <span class="text-pink-500">Objeto</span>
+      </h1>
+      <span class="mt-1 sm:mt-0 text-sm text-slate-400">
+        6 productos encontrados
+      </span>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
+
+
+      <app-search-results-card></app-search-results-card>
+      <app-search-results-card></app-search-results-card>
+      <app-search-results-card></app-search-results-card>
+      <app-search-results-card></app-search-results-card>
+      <app-search-results-card></app-search-results-card>
+      <app-search-results-card></app-search-results-card>
+
+    </div>
+  </div>
+</div>
