@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import {Component, computed, inject, OnInit, signal} from '@angular/core';
 import { ProductService } from '../../services/product.service';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../interfaces/product';
@@ -14,7 +14,9 @@ import {CategorySection} from '../../components/category-section/category-sectio
 })
 export class HomePage implements OnInit {
   techProducts = signal<Product[]>([]);
+  techTopProducts = computed(() => this.techProducts().slice(0, 5));
   groceryProducts = signal<Product[]>([]);
+  groceryTopProducts = computed(() => this.groceryProducts().slice(0, 5));
 
   private productService = inject(ProductService);
 
@@ -23,7 +25,7 @@ export class HomePage implements OnInit {
   }
 
   loadProducts(area?: string): void {
-    this.productService.getProductsByArea('Electronics').subscribe({
+    this.productService.getProductsByArea('electrónica').subscribe({
       next: (data) => {
         this.techProducts.set(data);
         console.log('Component successfully received data:', this.techProducts());
@@ -33,7 +35,7 @@ export class HomePage implements OnInit {
       },
     });
 
-    this.productService.getProductsByArea("Grocery").subscribe({
+    this.productService.getProductsByArea("abarrotes").subscribe({
       next: (data) => {
         this.groceryProducts.set(data);
         console.log('Component successfully received data:', this.groceryProducts());
