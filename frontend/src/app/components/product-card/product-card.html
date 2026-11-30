@@ -1,13 +1,13 @@
 <div class="card bg-base-100 w-full h-full shadow-sm border">
   <figure>
-    <img class="aspect-4/3 w-full object-cover" src="{{ imgUrl() }}" alt="Foto del producto" />
+    <img class="aspect-4/3 w-full object-cover" src="{{ product().imgUrl }}" alt="Foto del producto" />
   </figure>
 
   <div class="card-body border p-3">
-    <h2 class="card-title text-2xl">${{ price() }}</h2>
-    <p class="line-clamp-2 grow-0">{{ name() }}</p>
+    <h2 class="card-title text-2xl">${{ product().price }}</h2>
+    <p class="line-clamp-2 grow-0">{{ product().name }}</p>
     <div class="card-actions justify-end mt-auto">
-      <button class="btn btn-primary">Buy Now</button>
+      <button [routerLink]="['/product-details', product()._id]" class="btn btn-primary">Comprar!</button>
     </div>
   </div>
 

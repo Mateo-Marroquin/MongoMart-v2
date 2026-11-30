@@ -12,7 +12,7 @@
 
     @for (item of products(); track $index){
       <div [class.flex-row-reverse]="bannerPosition() === 'left'" class="flex-1 min-w-35 max-w-60">
-        <app-product-card [name]="item.name" [price]="item.price" [imgUrl]="item.imgUrl ?? 'https://picsum.photos/400/300'"></app-product-card>
+        <app-product-card [product]="item"></app-product-card>
       </div>
     }
 

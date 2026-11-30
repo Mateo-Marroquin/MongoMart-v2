@@ -1,13 +1,13 @@
 import { Component, input } from '@angular/core';
+import {Product} from '../../interfaces/product';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-product-card',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
 export class ProductCard {
-  readonly imgUrl = input.required<string>();
-  readonly price = input.required<number>();
-  readonly name = input.required<string>();
+  readonly product = input.required<Product>();
 }
