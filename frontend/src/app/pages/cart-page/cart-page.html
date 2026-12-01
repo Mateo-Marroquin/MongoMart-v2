@@ -1,31 +1,50 @@
-<div class="border w-screen h-screen flex flex-col lg:flex-row gap-6 p-25">
+<div class="min-h-screen w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row items-start gap-8">
 
-  <div class="border flex-1 p-8">
-    <h1 class="mb-5 text-2xl md:text-3xl font-bold tracking-tight text-white">
+  <div class="flex-1 w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 sm:p-8">
+    <h1 class="mb-6 text-2xl md:text-3xl font-bold tracking-tight text-white">
       {{ orderMode() ? 'Pedido #' + idOrder : 'Mi Carrito' }}
     </h1>
 
-    @if (orderMode()){
-      @for (item of currentOrder()?.items;track $index){
-        <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item" ></app-cart-item-card>
+    <div class="space-y-4">
+      @if (orderMode()) {
+        @for (item of currentOrder()?.items; track $index) {
+          <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item"></app-cart-item-card>
+        }
+      } @else {
+        @for (item of cartItems(); track $index) {
+          <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item"></app-cart-item-card>
+        }
       }
-    } @else {
-      @for (item of cartItems();track $index){
-        <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item" ></app-cart-item-card>
-      }
-    }
-
+    </div>
   </div>
 
-  <div class="border p-5 w-full lg:w-80 shrink-0">
-    <div class="flex justify-between"><span>Productos</span><span>${{ productsPrice() | number:'1.2-2'}}</span></div>
-    <div class="flex justify-between"><span>Descuento</span><span>-${{ discount | number:'1.2-2'}}</span></div>
-    <div class="flex justify-between"><span>Envío</span><span>${{ shippingCost | number:'1.2-2'}}</span></div>
-    <hr />
-    <div class="flex justify-between font-bold text-lg"><span>Total</span><span>${{ totalCost() | number:'1.2-2'}}</span></div>
+  <div class="w-full lg:w-80 shrink-0 bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 lg:sticky lg:top-8">
+    <div class="space-y-3 text-sm text-zinc-400">
+      <div class="flex justify-between">
+        <span>Productos</span>
+        <span class="text-zinc-200 font-medium">${{ productsPrice() | number:'1.2-2' }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Descuento</span>
+        <span class="text-emerald-400 font-medium">-${{ discount | number:'1.2-2' }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Envío</span>
+        <span class="text-zinc-200 font-medium">${{ shippingCost | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <hr class="my-4 border-zinc-800" />
+
+    <div class="flex justify-between items-center text-white">
+      <span class="font-medium">Total</span>
+      <span class="font-bold text-xl tracking-tight">${{ totalCost() | number:'1.2-2' }}</span>
+    </div>
 
     @if (!orderMode()) {
-      <button (click)="checkout()" class="w-full py-2.5 mt-2 bg-black text-white rounded-xl font-semibold cursor-pointer">
+      <button
+        (click)="checkout()"
+        class="w-full py-3 mt-6 bg-white hover:bg-zinc-200 active:scale-[0.99] text-zinc-950 rounded-xl font-semibold transition cursor-pointer">
         Comprar
       </button>
     }

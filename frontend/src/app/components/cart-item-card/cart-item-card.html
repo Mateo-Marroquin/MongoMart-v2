@@ -1,5 +1,6 @@
-<div class="flex items-stretch justify-between gap-4 p-4 border rounded-xl mb-4">
-  <div class="w-30 h-30 border rounded-lg shrink-0 overflow-hidden">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 p-4 bg-zinc-900/80 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl transition">
+
+  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl shrink-0 overflow-hidden bg-zinc-800">
     <img
       [src]="cartItem().product.imgUrl || 'assets/placeholder.png'"
       [alt]="cartItem().product.name"
@@ -7,28 +8,45 @@
     />
   </div>
 
-  <div class="flex-1 border">
-    <h3 class="font-semibold">{{ cartItem().product.name }}</h3>
-    <p class="text-sm text-gray-500">{{ cartItem().product.area }}</p>
-    <p class="text-sm text-gray-500">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi blanditiis ex
-      illum nam nobis nostrum odio repellendus soluta. Ad excepturi explicabo fuga fugit harum id impedit molestiae quod sed sequi!</p>
+  <div class="flex-1 min-w-0 space-y-1">
+    <span class="text-xs font-medium uppercase tracking-wider text-zinc-500">
+      {{ cartItem().product.area }}
+    </span>
+    <h3 class="font-semibold text-base text-white truncate">
+      {{ cartItem().product.name }}
+    </h3>
+    <p class="text-sm text-zinc-400 line-clamp-2 leading-relaxed">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi blanditiis ex
+      illum nam nobis nostrum odio repellendus soluta. Ad excepturi explicabo fuga fugit harum id impedit molestiae quod sed sequi!
+    </p>
   </div>
 
-  <div class="flex flex-col items-center justify-center self-center gap-2 border p-4 rounded-xl">
-    <div class="flex items-center border rounded-lg text-base">
+  <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-800">
+    <span class="font-bold text-lg text-white">
+      ${{ price() | number:'1.2-2' }}
+    </span>
 
-      @if (!orderMode()){
-        <button (click)="increment()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-l-lg transition">+</button>
+    <div class="flex items-center bg-zinc-950 border border-zinc-800 rounded-xl overflow-hidden">
+      @if (!orderMode()) {
+        <button
+          (click)="increment()"
+          class="px-3 py-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 font-semibold transition cursor-pointer">
+          +
+        </button>
       }
 
-      <span class="px-4 py-1.5 font-medium">{{ cartItem().quantity }}</span>
+      <span class="px-3.5 py-1.5 text-sm font-medium text-white">
+        {{ cartItem().quantity }}
+      </span>
 
-      @if (!orderMode()){
-        <button (click)="decrement()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-r-lg transition">-</button>
+      @if (!orderMode()) {
+        <button
+          (click)="decrement()"
+          class="px-3 py-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 font-semibold transition cursor-pointer">
+          -
+        </button>
       }
-
     </div>
-    <span class="font-bold text-lg">{{ price() | number:'1.2-2' }}</span>
   </div>
 
 </div>
