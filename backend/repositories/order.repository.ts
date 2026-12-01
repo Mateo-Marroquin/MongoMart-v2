@@ -1,6 +1,7 @@
 import {OrderModel} from "../models/order.model";
 import {Order} from "../interfaces/order.interface";
 import {isValidObjectId} from "mongoose";
+import {ProductModel} from "../models/product.model";
 
 export class OrderRepository {
     async findAll(): Promise<Order[]> {
@@ -12,35 +13,25 @@ export class OrderRepository {
         return await OrderModel.findById(id);
     }
 
-    // async findByName(name: string): Promise<Product[] | null>{
-    //     const cleanName = (name || '').trim();
-    //     return await ProductModel.find({
-    //         name: { $regex: cleanName, $options: 'i' }
-    //     });
-    // }
-
-    // async findByArea(area: string): Promise<Product[]> {
-    //     const cleanArea = area.toLowerCase().trim();
-    //
-    //     return await ProductModel.find({ area: cleanArea });
-    // }
-
     async create(orderData: Order): Promise<Order> {
+        for (const item of orderData.items) {
+            const product = await ProductModel.findById(item.product.id);
+
+            if (!product || product.stock < item.quantity) {
+                throw new Error(`Stock insuficiente para ${product?.name || 'el producto'}`);
+            }
+        }
+
         const order = new OrderModel(orderData);
-        return await order.save();
+        const savedOrder = await order.save();
+
+        for (const item of orderData.items) {
+            await ProductModel.findByIdAndUpdate(item.product.id, {
+                $inc: { stock: -item.quantity }
+            });
+        }
+
+        return savedOrder;
     }
-
-    // async update(id: string, productData: Partial<Product>): Promise<Product | null> {
-    //     if (!isValidObjectId(id)) return null;
-    //     return await ProductModel.findByIdAndUpdate(id, productData, {
-    //         returnDocument: 'after',
-    //         runValidators: true
-    //     });
-    // }
-
-    // async delete(id: string): Promise<Product | null> {
-    //     if (!isValidObjectId(id)) return null;
-    //     return await ProductModel.findByIdAndDelete(id);
-    // }
 
 }
