@@ -1,101 +1,179 @@
-<div class="min-h-[calc(100vh-4rem)] bg-base-200/50 py-10 px-4 flex items-center justify-center">
-  <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+<div class="min-h-[calc(100vh-4rem)] bg-base-200/50 py-10 px-4">
+  <div class="max-w-5xl mx-auto space-y-8">
 
-    <form
-      [formGroup]="productForm"
-      (ngSubmit)="onSubmit()"
-      class="md:col-span-2 card bg-base-100 shadow-sm border border-base-300 p-6"
-    >
-      <h2 class="text-xl font-bold mb-1">Panel de Administración</h2>
-      <p class="text-sm text-base-content/60 mb-4">Agrega un nuevo producto al catálogo de MongoMart</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
 
-      @if (successMessage()) {
-        <div role="alert" class="alert alert-success text-sm py-2 mb-4">
-          <span>{{ successMessage() }}</span>
-        </div>
-      }
-
-      @if (errorMessage()) {
-        <div role="alert" class="alert alert-error text-sm py-2 mb-4">
-          <span>{{ errorMessage() }}</span>
-        </div>
-      }
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="form-control">
-          <label class="label"><span class="label-text font-medium">Nombre</span></label>
-          <input type="text" formControlName="name" placeholder="Ej. Teclado Mecánico" class="input input-bordered w-full" />
-        </div>
-
-        <div class="form-control">
-          <label class="label"><span class="label-text font-medium">Categoría</span></label>
-          <input type="text" formControlName="area" placeholder="Ej. Electrónica" class="input input-bordered w-full" />
-        </div>
-
-        <div class="form-control">
-          <label class="label"><span class="label-text font-medium">Precio ($)</span></label>
-          <input type="number" formControlName="price" min="1" class="input input-bordered w-full" />
-        </div>
-
-        <div class="form-control">
-          <label class="label"><span class="label-text font-medium">Stock inicial</span></label>
-          <input type="number" formControlName="stock" min="0" class="input input-bordered w-full" />
-        </div>
-      </div>
-
-      <div class="form-control mt-4">
-        <label class="label"><span class="label-text font-medium">URL de la imagen</span></label>
-        <input type="url" formControlName="imgUrl" placeholder="https://..." class="input input-bordered w-full" />
-      </div>
-
-      <div class="form-control mt-4">
-        <label class="label"><span class="label-text font-medium">Descripción</span></label>
-        <textarea formControlName="description" rows="3" placeholder="Detalles del producto..." class="textarea textarea-bordered w-full"></textarea>
-      </div>
-
-      <button
-        type="submit"
-        class="btn btn-primary w-full mt-6"
-        [disabled]="productForm.invalid || isLoading()"
+      <form
+        [formGroup]="productForm"
+        (ngSubmit)="onSubmit()"
+        class="md:col-span-2 card bg-base-100 shadow-sm border border-base-300 p-6"
       >
-        @if (isLoading()) {
-          <span class="loading loading-spinner loading-xs"></span>
-        }
-        Guardar Producto
-      </button>
-    </form>
-
-    <div class="card bg-base-100 shadow-sm border border-base-300 overflow-hidden">
-      <div class="bg-base-200 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-base-content/60">
-        Vista previa
-      </div>
-
-      <figure class="h-44 bg-base-200 flex items-center justify-center overflow-hidden">
-        @if (productForm.value.imgUrl) {
-          <img [src]="productForm.value.imgUrl" alt="Vista previa" class="object-cover w-full h-full" />
-        } @else {
-          <span class="text-xs text-base-content/40">Sin imagen</span>
-        }
-      </figure>
-
-      <div class="card-body p-4">
-        <div class="flex justify-between items-start gap-2">
-          <h3 class="font-bold text-base leading-tight">
-            {{ productForm.value.name || 'Nombre del producto' }}
-          </h3>
-          <span class="badge badge-ghost badge-sm shrink-0">
-            {{ productForm.value.area || 'Categoría' }}
-          </span>
+        <div class="flex justify-between items-center mb-1">
+          <h2 class="text-xl font-bold">
+            {{ editingId() ? 'Editar Producto' : 'Nuevo Producto' }}
+          </h2>
+          @if (editingId()) {
+            <span class="badge badge-warning badge-sm">Modo edición</span>
+          }
         </div>
-
-        <p class="text-xs text-base-content/70 line-clamp-2 mt-1">
-          {{ productForm.value.description || 'Aquí aparecerá la descripción corta de tu artículo...' }}
+        <p class="text-sm text-base-content/60 mb-4">
+          {{ editingId() ? 'Modifica los datos del artículo seleccionado' : 'Agrega un artículo al catálogo de MongoMart' }}
         </p>
 
-        <div class="flex justify-between items-center mt-4 pt-3 border-t border-base-200">
-          <span class="text-lg font-extrabold">${{ productForm.value.price || 0 }}</span>
-          <span class="text-xs text-base-content/60">Stock: {{ productForm.value.stock ?? 0 }}</span>
+        @if (successMessage()) {
+          <div role="alert" class="alert alert-success text-sm py-2 mb-4">
+            <span>{{ successMessage() }}</span>
+          </div>
+        }
+
+        @if (errorMessage()) {
+          <div role="alert" class="alert alert-error text-sm py-2 mb-4">
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="form-control">
+            <label class="label"><span class="label-text font-medium">Nombre</span></label>
+            <input type="text" formControlName="name" placeholder="Ej. Teclado Mecánico" class="input input-bordered w-full" />
+          </div>
+
+          <div class="form-control">
+            <label class="label"><span class="label-text font-medium">Área / Categoría</span></label>
+            <input type="text" formControlName="area" placeholder="Ej. Electrónica" class="input input-bordered w-full" />
+          </div>
+
+          <div class="form-control">
+            <label class="label"><span class="label-text font-medium">Precio ($)</span></label>
+            <input type="number" formControlName="price" min="1" class="input input-bordered w-full" />
+          </div>
+
+          <div class="form-control">
+            <label class="label"><span class="label-text font-medium">Stock</span></label>
+            <input type="number" formControlName="stock" min="0" class="input input-bordered w-full" />
+          </div>
         </div>
+
+        <div class="form-control mt-4">
+          <label class="label"><span class="label-text font-medium">URL de la imagen</span></label>
+          <input type="url" formControlName="imgUrl" placeholder="https://..." class="input input-bordered w-full" />
+        </div>
+
+<!--        <div class="form-control mt-4">-->
+<!--          <label class="label"><span class="label-text font-medium">Descripción</span></label>-->
+<!--          <textarea formControlName="description" rows="3" placeholder="Detalles del producto..." class="textarea textarea-bordered w-full"></textarea>-->
+<!--        </div>-->
+
+        <div class="flex gap-3 mt-6">
+          <button
+            type="submit"
+            class="btn btn-primary flex-1"
+            [disabled]="productForm.invalid || isLoading()"
+          >
+            @if (isLoading()) {
+              <span class="loading loading-spinner loading-xs"></span>
+            }
+            {{ editingId() ? 'Actualizar Producto' : 'Guardar Producto' }}
+          </button>
+
+          @if (editingId()) {
+            <button type="button" (click)="cancelEdit()" class="btn btn-ghost">
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
+
+      <!-- Vista Previa en Vivo -->
+      <div class="card bg-base-100 shadow-sm border border-base-300 overflow-hidden">
+        <div class="bg-base-200 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-base-content/60">
+          Vista previa
+        </div>
+
+        <figure class="h-44 bg-base-200 flex items-center justify-center overflow-hidden">
+          @if (productForm.value.imgUrl) {
+            <img [src]="productForm.value.imgUrl" alt="Vista previa" class="object-cover w-full h-full" />
+          } @else {
+            <span class="text-xs text-base-content/40">Sin imagen</span>
+          }
+        </figure>
+
+        <div class="card-body p-4">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-bold text-base leading-tight">
+              {{ productForm.value.name || 'Nombre del producto' }}
+            </h3>
+            <span class="badge badge-ghost badge-sm shrink-0">
+              {{ productForm.value.area || 'Área' }}
+            </span>
+          </div>
+
+<!--          <p class="text-xs text-base-content/70 line-clamp-2 mt-1">-->
+<!--            {{ productForm.value.description || 'Aquí aparecerá la descripción corta...' }}-->
+<!--          </p>-->
+
+          <div class="flex justify-between items-center mt-4 pt-3 border-t border-base-200">
+            <span class="text-lg font-extrabold">${{ productForm.value.price || 0 }}</span>
+            <span class="text-xs text-base-content/60">Stock: {{ productForm.value.stock ?? 0 }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-300 overflow-hidden">
+      <div class="px-6 py-4 border-b border-base-200 flex justify-between items-center">
+        <h3 class="font-bold text-lg">Inventario Actual ({{ products().length }})</h3>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="table table-zebra">
+          <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Área</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+          </thead>
+          <tbody>
+            @for (item of products(); track item._id) {
+              <tr>
+                <td>
+                  <div class="flex items-center gap-3">
+                    <div class="avatar">
+                      <div class="mask mask-squircle w-10 h-10 bg-base-200">
+                        <img [src]="item.imgUrl" [alt]="item.name" />
+                      </div>
+                    </div>
+                    <div>
+                      <div class="font-bold">{{ item.name }}</div>
+<!--                      <div class="text-xs opacity-60 line-clamp-1 max-w-xs">{{ item.description }}</div>-->
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-ghost badge-sm">{{ item.area }}</span></td>
+                <td class="font-medium">${{ item.price }}</td>
+                <td>
+                  <span class="badge badge-sm" [class.badge-error]="item.stock === 0" [class.badge-ghost]="item.stock > 0">
+                    {{ item.stock }}
+                  </span>
+                </td>
+                <td class="text-right space-x-2">
+                  <button (click)="startEdit(item)" class="btn btn-xs btn-outline">Editar</button>
+                  <button (click)="deleteProduct(item._id)" class="btn btn-xs btn-error btn-outline">Eliminar</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center py-8 text-base-content/50">
+                  No hay productos registrados todavía.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
     </div>
 
