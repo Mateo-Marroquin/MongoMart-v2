@@ -6,7 +6,7 @@ import {OrderModel} from "../models/order.model";
 
 async function runSeeder(){
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/mongomart-db');
         console.log('Connecting to database....');
 
         await seedUsers();
