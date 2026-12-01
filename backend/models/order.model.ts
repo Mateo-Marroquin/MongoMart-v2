@@ -1,0 +1,43 @@
+import { Schema, model } from 'mongoose';
+import { Order } from '../interfaces/order.interface';
+import { CartItem } from '../interfaces/cart-item.interface';
+import { Product } from '../interfaces/product.interface';
+
+const productSubSchema = new Schema<Product>(
+    {
+        id: { type: String },
+        name: { type: String, required: true },
+        price: { type: Number, required: true },
+        stock: { type: Number, required: true },
+        area: { type: String, required: true },
+        imgUrl: { type: String },
+    },
+    { _id: false }
+);
+
+const cartItemSchema = new Schema<CartItem>(
+    {
+        product: { type: productSubSchema, required: true },
+        quantity: { type: Number, required: true },
+    },
+    { _id: false }
+);
+
+const orderSchema = new Schema<Order>(
+    {
+        items: {
+            type: [cartItemSchema],
+            required: true,
+        },
+        total: {
+            type: Number,
+            required: true,
+        },
+        date: {
+            type: Date,
+            default: Date.now,
+        },
+    }
+);
+
+export const OrderModel = model<Order>('Order', orderSchema);

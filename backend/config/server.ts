@@ -2,13 +2,15 @@ import express, { Application } from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import productRoutes from '../routes/product.routes';
+import orderRoutes from "../routes/order.routes";
 
 export class Server {
     private app: Application;
     private readonly port: String;
     private paths = {
         products: '/api/products',
-        users: '/api/users'
+        users: '/api/users',
+        orders: '/api/orders'
     }
 
     constructor() {
@@ -39,6 +41,7 @@ export class Server {
 
     private routes() {
         this.app.use(this.paths.products, productRoutes);
+        this.app.use(this.paths.orders, orderRoutes);
     }
 
     public listen() {
