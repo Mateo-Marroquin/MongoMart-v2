@@ -2,8 +2,8 @@ import {User} from '../interfaces/user.interface';
 import {UserModel} from "../models/user.model";
 
 const defaultUsers: User[] = [
-    {name: 'Admin', email: 'admin@example.com', role: 'admin'},
-    {name: 'Mateo', email: 'mateo@example.com', role: 'user'}
+    {name: 'Admin', email: 'admin@example.com', password: 'admin123',role: 'admin'},
+    {name: 'Mateo', email: 'mateo@example.com', password: 'user123' ,role: 'user'}
 ];
 
 export async function seedUsers(){
