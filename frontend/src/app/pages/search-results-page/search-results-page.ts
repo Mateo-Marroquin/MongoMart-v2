@@ -1,4 +1,4 @@
-import {Component, effect, inject, input, OnInit, signal} from '@angular/core';
+import {Component, computed, effect, inject, input, OnInit, signal} from '@angular/core';
 import {SearchResultsCard} from '../../components/search-results-card/search-results-card';
 import {Product} from '../../interfaces/product';
 import {ProductService} from '../../services/product.service';
@@ -12,6 +12,7 @@ import {ProductService} from '../../services/product.service';
 export class SearchResultsPage {
   products = signal<Product[]>([]);
   name = input<string>('');
+
 
   private productService = inject(ProductService);
 
@@ -36,4 +37,19 @@ export class SearchResultsPage {
       },
     });
   }
+
+  maxPrice = signal<number>(500);
+
+  filteredProducts = computed(() => {
+    const limit = this.maxPrice();
+    return this.products().filter((product) =>
+      limit >= 500 ? true : product.price <= limit
+    );
+  });
+
+  onPriceChange(event: Event) {
+    const value = Number((event.target as HTMLInputElement).value);
+    this.maxPrice.set(value);
+  }
+
 }

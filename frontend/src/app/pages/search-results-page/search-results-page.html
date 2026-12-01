@@ -1,20 +1,33 @@
 <div class="w-screen h-screen flex flex-1">
   <div class="border-r w-72 shrink-0 p-4">
     <div class="collapse collapse-arrow bg-base-100 border border-base-300">
-      <input id="collapse-1-toggle" type="checkbox" class="peer"/>
-      <label for="collapse-1-toggle" class="fixed inset-0 hidden peer-checked:block"></label>
-      <div class="collapse-title font-semibold">Precio</div>
-      <div class="collapse-content text-sm z-1">
-        <div class="w-full max-w-xs">
-          <input type="range" min="0" max="100" value="25" class="range" step="25"/>
-          <div class="flex justify-between px-2.5 mt-2 text-xs">
+      <input id="collapse-1-toggle" type="checkbox" checked />
+      <div class="collapse-title font-semibold flex justify-between items-center">
+        <span>Precio</span>
+        <span class="badge badge-primary badge-sm">
+        {{ maxPrice() >= 500 ? '$500+' : 'Hasta $' + maxPrice() }}
+      </span>
+      </div>
+
+      <div class="collapse-content text-sm">
+        <div class="w-full max-w-xs pt-2">
+          <input
+            type="range"
+            min="100"
+            max="500"
+            step="100"
+            [value]="maxPrice()"
+            (input)="onPriceChange($event)"
+            class="range range-primary range-sm"
+          />
+          <div class="flex justify-between px-2.5 mt-2 text-xs opacity-60">
             <span>|</span>
             <span>|</span>
             <span>|</span>
             <span>|</span>
             <span>|</span>
           </div>
-          <div class="flex justify-between px-2.5 mt-2 text-xs">
+          <div class="flex justify-between px-2.5 mt-1 text-xs font-medium">
             <span>$100</span>
             <span>$200</span>
             <span>$300</span>
@@ -40,7 +53,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 justify-items-center">
 
-      @for (product of products(); track $index){
+      @for (product of filteredProducts(); track $index){
         <app-search-results-card [product]="product"></app-search-results-card>
       }
 
