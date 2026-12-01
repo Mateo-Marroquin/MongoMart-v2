@@ -7,6 +7,7 @@ import {SearchResultsPage} from './pages/search-results-page/search-results-page
 import {CartPage} from './pages/cart-page/cart-page';
 import {OrdersPage} from './pages/orders-page/orders-page';
 import {ProductDetailsPage} from './pages/product-details-page/product-details-page';
+import {authGuard} from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -15,8 +16,8 @@ export const routes: Routes = [
   { path: 'sign-up', component: SignUpPage },
   { path: "search-results" , component: SearchResultsPage},
   { path: "product-details/:id", component: ProductDetailsPage },
-  { path: "cart", component: CartPage, data: {orderMode: false} },
-  { path: "orders", component: OrdersPage },
-  { path: "order/:id", component: CartPage, data: { orderMode: true } },
+  { path: "cart", component: CartPage, data: {orderMode: false}, canActivate: [authGuard]},
+  { path: "orders", component: OrdersPage, canActivate: [authGuard]},
+  { path: "order/:id", component: CartPage, data: { orderMode: true }, canActivate: [authGuard]},
   { path: '**', redirectTo: '' },
 ];

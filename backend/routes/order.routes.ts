@@ -1,13 +1,11 @@
 import { Router } from "express";
 import {getOrders, createOrder, getOrderById} from "../controllers/order.controller";
+import {verifyToken} from "../middlewares/auth.middleware";
 
 const router = Router();
 
-router.get('/', getOrders);
-router.post('/', createOrder);
-//router.get('/area/:area', getProductsByArea);
-router.get('/:id', getOrderById);
-//router.put('/:id', updateProduct);
-//router.delete('/:id', deleteProduct);
+router.get('/', verifyToken, getOrders);
+router.post('/', verifyToken, createOrder);
+router.get('/:id', verifyToken, getOrderById);
 
 export default router;

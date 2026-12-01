@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import productRoutes from '../routes/product.routes';
 import orderRoutes from "../routes/order.routes";
+import authRoutes from "../routes/auth.routes";
 
 export class Server {
     private app: Application;
@@ -10,7 +11,8 @@ export class Server {
     private paths = {
         products: '/api/products',
         users: '/api/users',
-        orders: '/api/orders'
+        orders: '/api/orders',
+        auth: '/api/auth'
     }
 
     constructor() {
@@ -42,6 +44,7 @@ export class Server {
     private routes() {
         this.app.use(this.paths.products, productRoutes);
         this.app.use(this.paths.orders, orderRoutes);
+        this.app.use(this.paths.auth, authRoutes);
     }
 
     public listen() {

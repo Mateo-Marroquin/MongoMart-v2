@@ -1,19 +1,48 @@
-<div class="border flex items-center justify-center h-screen">
-  <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-    <legend class="fieldset-legend">Registrate</legend>
+<div class="flex items-center justify-center h-screen">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+      <legend class="fieldset-legend">Registrate</legend>
 
-    <label class="label">Nombre</label>
-    <input type="text" class="input" placeholder="Nombre" />
+      @if (errorMessage()) {
+        <div role="alert" class="alert alert-error text-xs py-2 mb-2">
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
 
-    <label class="label">Correo electrónico</label>
-    <input type="email" class="input" placeholder="Correo electrónico" />
+      <label class="label">Nombre</label>
+      <input
+        type="text"
+        formControlName="name"
+        class="input w-full"
+        placeholder="Nombre"
+      />
 
-    <label class="label">Contraseña</label>
-    <input type="password" class="input" placeholder="Contraseña" />
+      <label class="label">Correo electrónico</label>
+      <input
+        type="email"
+        formControlName="email"
+        class="input w-full"
+        placeholder="Correo electrónico"
+      />
 
-    <button class="btn btn-neutral mt-4">Registrarme</button>
-  </fieldset>
+      <label class="label">Contraseña</label>
+      <input
+        type="password"
+        formControlName="password"
+        class="input w-full"
+        placeholder="Contraseña"
+      />
+
+      <button
+        type="submit"
+        class="btn btn-neutral mt-4 w-full"
+        [disabled]="registerForm.invalid || isLoading()"
+      >
+        @if (isLoading()) {
+          <span class="loading loading-spinner loading-xs"></span>
+        }
+        Registrarme
+      </button>
+    </fieldset>
+  </form>
 </div>
-
-
-
