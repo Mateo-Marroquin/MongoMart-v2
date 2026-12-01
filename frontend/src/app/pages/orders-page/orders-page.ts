@@ -11,4 +11,8 @@ import {OrderService} from '../../services/order.service';
 export class OrdersPage {
   private orderService = inject(OrderService);
   readonly orders = this.orderService.orders;
+
+  ngOnInit() {
+    this.orderService.loadOrders();
+  }
 }
