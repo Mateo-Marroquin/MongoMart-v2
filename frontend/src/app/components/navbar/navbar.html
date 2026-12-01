@@ -29,6 +29,11 @@
           <li class="menu-title">
             <span>Hola, {{ authService.currentUser()?.name }}</span>
           </li>
+          @if (authService.currentUser()?.role === 'admin') {
+            <li>
+              <a routerLink="/admin" class="font-medium text-primary">Panel de Admin</a>
+            </li>
+          }
           <li><button (click)="logout()" class="text-error">Cerrar sesión</button></li>
         </ul>
       </div>

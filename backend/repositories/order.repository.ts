@@ -13,6 +13,10 @@ export class OrderRepository {
         return await OrderModel.findById(id);
     }
 
+    async findByUserId(userId: string): Promise<Order[]> {
+        return await OrderModel.find({ userId });
+    }
+
     async create(orderData: Order): Promise<Order> {
         for (const item of orderData.items) {
             const product = await ProductModel.findById(item.product.id);

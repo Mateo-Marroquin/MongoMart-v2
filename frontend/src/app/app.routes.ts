@@ -8,6 +8,8 @@ import {CartPage} from './pages/cart-page/cart-page';
 import {OrdersPage} from './pages/orders-page/orders-page';
 import {ProductDetailsPage} from './pages/product-details-page/product-details-page';
 import {authGuard} from './guards/auth.guard';
+import {AdminPage} from './pages/admin-page/admin-page';
+import {adminGuard} from './guards/admin-guard';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -19,5 +21,6 @@ export const routes: Routes = [
   { path: "cart", component: CartPage, data: {orderMode: false}, canActivate: [authGuard]},
   { path: "orders", component: OrdersPage, canActivate: [authGuard]},
   { path: "order/:id", component: CartPage, data: { orderMode: true }, canActivate: [authGuard]},
+  { path: 'admin', component: AdminPage, canActivate: [adminGuard] },
   { path: '**', redirectTo: '' },
 ];

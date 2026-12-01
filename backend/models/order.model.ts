@@ -25,6 +25,11 @@ const cartItemSchema = new Schema<CartItem>(
 
 const orderSchema = new Schema<Order>(
     {
+        userId: {
+            type: Schema.Types.ObjectId,
+            ref: 'User',
+            required: true
+        },
         items: {
             type: [cartItemSchema],
             required: true,

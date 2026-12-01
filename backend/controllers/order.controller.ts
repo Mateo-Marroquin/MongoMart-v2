@@ -6,9 +6,10 @@ const orderRepository = new OrderRepository();
 
 export const getOrders = async (req: Request, res: Response) => {
     try {
+        const userId = (req as any).user.id;
         const name = req.query.name;
 
-        const orders = await orderRepository.findAll();
+        const orders = await orderRepository.findByUserId(userId);
         res.json(orders);
     } catch (error) {
         res.status(500).json({
@@ -19,7 +20,7 @@ export const getOrders = async (req: Request, res: Response) => {
 
 export const getOrderById = async (req: Request, res: Response) => {
     try {
-        const {id} = req.params;
+        const id = req.params['id'] as string;
         const order = await orderRepository.findById(id);
 
         if (!order) {
@@ -34,7 +35,11 @@ export const getOrderById = async (req: Request, res: Response) => {
 
 export const createOrder = async (req: Request, res: Response) => {
     try {
-        const orderData: Order = req.body;
+        const userId = (req as any).user.id;
+        const orderData: Order = {
+            ...req.body,
+            userId
+        };
 
         const newOrder = await orderRepository.create(orderData);
         res.status(201).json(newOrder);
