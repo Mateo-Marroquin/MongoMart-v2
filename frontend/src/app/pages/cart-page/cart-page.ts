@@ -1,8 +1,8 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal} from '@angular/core';
 import { CartItemCard } from '../../components/cart-item-card/cart-item-card';
 import { CartService } from '../../services/cart.service';
 import { DecimalPipe } from '@angular/common';
-import {Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {OrderService} from '../../services/order.service';
 import {Order} from '../../interfaces/order.interface';
 
@@ -14,15 +14,44 @@ import {Order} from '../../interfaces/order.interface';
 })
 export class CartPage {
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  orderMode = signal(false);
+  idOrder: string | null = null;
+
+  ngOnInit() {
+    const isOrderMode = !!this.route.snapshot.data['orderMode'];
+    this.orderMode.set(isOrderMode);
+
+    if (isOrderMode){
+      this.idOrder = this.route.snapshot.paramMap.get("id");
+      this.loadOrderDetails(this.idOrder);
+    }
+  }
+
+
   private cartService = inject(CartService);
   private orderService = inject(OrderService);
+  protected currentOrder = signal<Order | null>(null);
   readonly cartItems = this.cartService.items;
-  readonly productsPrice = this.cartService.totalPrice;
+  readonly productsPrice = computed(() => {
+    if (this.orderMode()) {
+      const order = this.currentOrder();
+      if (!order) return 0;
+      return order.items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+    }
+
+    return this.cartService.totalPrice();
+  });
 
   readonly discount = 10;
   readonly shippingCost = 50;
 
   readonly totalCost = computed(() => {
+    if (this.orderMode()) {
+      return this.currentOrder()?.total ?? 0;
+    }
+
     const subtotal = this.productsPrice();
     if (subtotal === 0) return 0;
 
@@ -46,5 +75,19 @@ export class CartPage {
     });
   }
 
+
+  private loadOrderDetails(idOrder: string | null) {
+    if (!idOrder) return;
+
+    this.orderService.getOrderById(idOrder).subscribe({
+      next: (order) => {
+        console.log('Orden recibida:', order);
+        this.currentOrder.set(order);
+      },
+      error: (err) => {
+        console.error('Error al cargar la orden:', err);
+      }
+    });
+  }
 
 }

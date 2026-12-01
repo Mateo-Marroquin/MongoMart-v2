@@ -15,7 +15,8 @@ export const routes: Routes = [
   { path: 'sign-up', component: SignUpPage },
   { path: "search-results" , component: SearchResultsPage},
   { path: "product-details/:id", component: ProductDetailsPage },
-  { path: "cart", component: CartPage },
+  { path: "cart", component: CartPage, data: {orderMode: false} },
   { path: "orders", component: OrdersPage },
+  { path: "order/:id", component: CartPage, data: { orderMode: true } },
   { path: '**', redirectTo: '' },
 ];

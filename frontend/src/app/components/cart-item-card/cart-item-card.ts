@@ -13,6 +13,7 @@ export class CartItemCard {
   private cartService = inject(CartService);
 
   readonly cartItem = input.required<CartItem>();
+  readonly orderMode = input.required<boolean>();
   price = computed(() => this.cartItem().product.price * this.cartItem().quantity);
 
   protected decrement() {

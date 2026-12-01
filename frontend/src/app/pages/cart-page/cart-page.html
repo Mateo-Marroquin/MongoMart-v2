@@ -2,12 +2,19 @@
 
   <div class="border flex-1 p-8">
     <h1 class="mb-5 text-2xl md:text-3xl font-bold tracking-tight text-white">
-      Mi Carrito:
+      {{ orderMode() ? 'Pedido #' + idOrder : 'Mi Carrito' }}
     </h1>
 
-    @for (item of cartItems();track $index){
-      <app-cart-item-card [cartItem]="item" ></app-cart-item-card>
+    @if (orderMode()){
+      @for (item of currentOrder()?.items;track $index){
+        <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item" ></app-cart-item-card>
+      }
+    } @else {
+      @for (item of cartItems();track $index){
+        <app-cart-item-card [orderMode]="orderMode()" [cartItem]="item" ></app-cart-item-card>
+      }
     }
+
   </div>
 
   <div class="border p-5 w-full lg:w-80 shrink-0">
@@ -17,9 +24,11 @@
     <hr />
     <div class="flex justify-between font-bold text-lg"><span>Total</span><span>${{ totalCost() | number:'1.2-2'}}</span></div>
 
-    <button (click)="checkout()" class="w-full py-2.5 mt-2 bg-black text-white rounded-xl font-semibold cursor-pointer">
-      Comprar
-    </button>
+    @if (!orderMode()) {
+      <button (click)="checkout()" class="w-full py-2.5 mt-2 bg-black text-white rounded-xl font-semibold cursor-pointer">
+        Comprar
+      </button>
+    }
   </div>
 
 </div>

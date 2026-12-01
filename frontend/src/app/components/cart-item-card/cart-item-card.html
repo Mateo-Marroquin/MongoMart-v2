@@ -16,9 +16,17 @@
 
   <div class="flex flex-col items-center justify-center self-center gap-2 border p-4 rounded-xl">
     <div class="flex items-center border rounded-lg text-base">
-      <button (click)="increment()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-l-lg transition">+</button>
+
+      @if (!orderMode()){
+        <button (click)="increment()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-l-lg transition">+</button>
+      }
+
       <span class="px-4 py-1.5 font-medium">{{ cartItem().quantity }}</span>
-      <button (click)="decrement()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-r-lg transition">-</button>
+
+      @if (!orderMode()){
+        <button (click)="decrement()" class="px-3.5 py-1.5 font-semibold hover:bg-slate-800 rounded-r-lg transition">-</button>
+      }
+
     </div>
     <span class="font-bold text-lg">{{ price() | number:'1.2-2' }}</span>
   </div>
