@@ -4,11 +4,8 @@
     Mis Pedidos
   </h1>
 
-  <app-orders-item-card></app-orders-item-card>
-  <app-orders-item-card></app-orders-item-card>
-  <app-orders-item-card></app-orders-item-card>
-  <app-orders-item-card></app-orders-item-card>
-  <app-orders-item-card></app-orders-item-card>
-  <app-orders-item-card></app-orders-item-card>
+  @for (order of orders(); track $index){
+    <app-orders-item-card [order]="order"></app-orders-item-card>
+  }
 
 </div>

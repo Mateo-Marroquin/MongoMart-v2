@@ -2,7 +2,9 @@ import { Component, computed, inject } from '@angular/core';
 import { CartItemCard } from '../../components/cart-item-card/cart-item-card';
 import { CartService } from '../../services/cart.service';
 import { DecimalPipe } from '@angular/common';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
+import {OrderService} from '../../services/order.service';
+import {Order} from '../../interfaces/order.interface';
 
 @Component({
   selector: 'app-cart-page',
@@ -11,7 +13,9 @@ import {RouterLink} from '@angular/router';
   styleUrl: './cart-page.css',
 })
 export class CartPage {
+  private router = inject(Router);
   private cartService = inject(CartService);
+  private orderService = inject(OrderService);
   readonly cartItems = this.cartService.items;
   readonly productsPrice = this.cartService.totalPrice;
 
@@ -24,4 +28,23 @@ export class CartPage {
 
     return subtotal - this.discount + this.shippingCost;
   });
+
+  protected checkout(){
+    if (this.cartItems().length === 0) return;
+
+    const newOrder: Order = {
+      items: this.cartItems(),
+      total: this.totalCost()
+    };
+
+    this.orderService.createOrder(newOrder).subscribe({
+      next: () => {
+        this.cartService.clearCart();
+        void this.router.navigate(['/orders']);
+      },
+      error: (err) => console.error('Error al crear orden:', err)
+    });
+  }
+
+
 }
