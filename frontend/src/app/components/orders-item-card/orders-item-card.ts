@@ -1,9 +1,10 @@
-import {Component, input} from '@angular/core';
-import {Order} from '../../interfaces/order.interface';
+import { Component, input } from '@angular/core';
+import { Order } from '../../interfaces/order.interface';
+import { CurrencyPipe, DatePipe, SlicePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-orders-item-card',
-  imports: [],
+  imports: [DatePipe, CurrencyPipe, SlicePipe, UpperCasePipe],
   templateUrl: './orders-item-card.html',
   styleUrl: './orders-item-card.css',
 })

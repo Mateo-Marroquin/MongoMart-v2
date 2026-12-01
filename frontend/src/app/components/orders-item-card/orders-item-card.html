@@ -1,11 +1,16 @@
-<div class="border flex p-4 justify-between">
+<div class="bg-base-200 border border-base-300 rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
 
-  <div class="border">
-    <h1>
-      Pedido #{{order()._id}}
-    </h1>
+  <div class="flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">
+        Pedido #{{ order()._id | slice:-8 | uppercase }}
+      </span>
+      <span class="text-xs text-base-content/50">
+        • {{ order().date | date:'dd MMM yyyy' }}
+      </span>
+    </div>
 
-    <ul class="steps border ">
+    <ul class="steps text-xs">
       <li class="step step-primary">Ordenado</li>
       <li class="step step-primary">Empaquetando</li>
       <li class="step">En tránsito</li>
@@ -13,9 +18,27 @@
     </ul>
   </div>
 
-  <div class="border flex flex-col justify-between p-2">
-    <h1>Llega el (10 de enero del 2027)</h1>
-    <button class="btn btn-info">Ver</button>
+  <div class="flex flex-col md:items-center gap-1">
+    <span class="text-lg font-bold">
+      {{ order().total | currency }}
+    </span>
+    <span class="text-sm text-base-content/70">
+      {{ order().items.length }} {{ order().items.length === 1 ? 'producto' : 'productos' }}
+      @if (order().items.length > 0) {
+        ({{ order().items[0].product.name }}@if (order().items.length > 1) { +{{ order().items.length - 1 }} más})
+      }
+    </span>
+  </div>
+
+  <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-3">
+    <div class="md:text-right">
+      <p class="text-xs text-base-content/60">Entrega estimada</p>
+      <p class="text-sm font-semibold text-success">
+        {{ order().deliveryDate | date:'dd MMM yyyy' }}
+      </p>
+    </div>
+
+    <button class="btn btn-primary btn-sm px-6">Ver detalles</button>
   </div>
 
 </div>

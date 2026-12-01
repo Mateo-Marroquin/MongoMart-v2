@@ -5,4 +5,5 @@ export interface Order {
   items: CartItem[];
   total: number;
   date?: Date | string;
+  deliveryDate?: Date | string;
 }

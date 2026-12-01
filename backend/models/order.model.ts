@@ -37,6 +37,15 @@ const orderSchema = new Schema<Order>(
             type: Date,
             default: Date.now,
         },
+        deliveryDate: {
+            type: Date,
+            default: () => {
+                const days = Math.floor(Math.random() * 6) + 2;
+                const date = new Date();
+                date.setDate(date.getDate() + days);
+                return date;
+            },
+        },
     }
 );
 
